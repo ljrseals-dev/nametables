@@ -1,0 +1,5 @@
+# Hosts CI and local setup may contact. Runtime code and tests make no outbound calls.
+pypi.org
+files.pythonhosted.org
+github.com
+release.lean-lang.org

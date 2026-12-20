@@ -1,0 +1,38 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - run: python scripts/check_parity.py
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+
+  commit-trailers:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require Gate and Owner trailers
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          for c in $(git rev-list "$base"..HEAD --no-merges); do
+            msg="$(git log -1 --format=%B "$c")"
+            echo "$msg" | grep -q '^Gate: ' || { echo "missing Gate: in $c"; exit 1; }
+            echo "$msg" | grep -q '^Owner: ' || { echo "missing Owner: in $c"; exit 1; }
+          done

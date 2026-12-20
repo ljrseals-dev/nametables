@@ -1,0 +1,9 @@
+[project]
+name = "lean-agency"
+version = "1.0.0"
+description = "Guarded responsibility state machine, audit chain and gate adjudication"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

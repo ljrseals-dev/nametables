@@ -1,0 +1,5 @@
+name = "agency"
+defaultTargets = ["AgencyInvariants"]
+
+[[lean_lib]]
+name = "AgencyInvariants"
